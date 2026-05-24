@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AVO Portfolio
 
-## Getting Started
+A dark-themed single-page portfolio site for a Web3 ambassador, built with Next.js and Sanity CMS. Features the AVO avocado mascot in the hero, sections for About / Experience / Projects / Gallery / Contacts, and a built-in admin panel at `/studio`.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 16** (App Router) + **TypeScript**
+- **Tailwind CSS v4** for styling
+- **Sanity v5** (CMS) embedded at `/studio`
+- Hosted on **Vercel**
+
+## Local development
 
 ```bash
+npm install
+cp .env.local.example .env.local
+# edit .env.local and set NEXT_PUBLIC_SANITY_PROJECT_ID
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Site: http://localhost:3000
+- Admin: http://localhost:3000/studio
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If `NEXT_PUBLIC_SANITY_PROJECT_ID` is not set, the site renders with placeholder content so the layout is still visible during setup.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Name | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes (in production) | Project ID from https://www.sanity.io/manage |
+| `NEXT_PUBLIC_SANITY_DATASET` | No | Defaults to `production` |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | No | Defaults to `2024-10-01` |
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Open `https://<your-domain>/studio` (or `http://localhost:3000/studio` locally).
+2. Log in with Google / GitHub / email — Sanity will let you in as long as you've been added to the project.
+3. Edit any section. Click **Publish** to save.
+4. The public site revalidates every 60 seconds, so changes appear within ~1 minute.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
