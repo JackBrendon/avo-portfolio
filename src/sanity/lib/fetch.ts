@@ -1,5 +1,4 @@
-import { client } from "../client";
-import { isSanityConfigured } from "../env";
+import { getClient } from "../client";
 
 type FetchOptions = {
   query: string;
@@ -14,7 +13,8 @@ export async function sanityFetch<T>({
   tags,
   revalidate = 60,
 }: FetchOptions): Promise<T | null> {
-  if (!isSanityConfigured) {
+  const client = getClient();
+  if (!client) {
     return null;
   }
 
